@@ -259,7 +259,7 @@ footer a{color:#eef2f2}
         <p class="lead">Phần mềm làm ra để anh em dùng ngoài show thật, nên cần nghe chuyện thật từ dàn thật. Dùng thử xong, nhắn cho mình vài dòng: chỗ nào chạy tốt, chỗ nào chưa ổn, dàn của bạn ra sao. Góp ý có giá trị được <b>cộng thêm 7 hoặc 15 ngày dùng thử</b>, tùy độ chi tiết.</p>
         <p>Khen hay chê đều quý như nhau. Góp ý nào dùng được sẽ có mặt trong bản cập nhật sau.</p>
         <div class="cta">
-          <a class="btn main" href="https://zalo.me/0986806199">Gửi góp ý qua Zalo</a>
+          <a class="btn main" href="zalo/">Gửi góp ý qua Zalo</a>
           <a class="btn line" id="mailGopY" href="#">Gửi góp ý qua Gmail</a>
         </div>
         <p class="fine2">Gửi qua Gmail từ trong phần mềm (nút Liên hệ) thì thư tự kèm mã máy, mình cộng ngày cho đúng máy của bạn nhanh hơn.</p>
@@ -343,7 +343,7 @@ footer a{color:#eef2f2}
   <div class="wrap">
     <div class="cols">
       <div><b>XR Dynamic EQ</b><br>Phần mềm chống hú, EQ động, cân loa cho XR12</div>
-      <div><b>Liên hệ</b><br>Zalo: <a href="https://zalo.me/0986806199">0986 806 199</a><br>Gmail: <a href="mailto:tpquyet@gmail.com">tpquyet@gmail.com</a><br><a id="fbLink" href="#">Fanpage XR Dynamic EQ</a></div>
+      <div><b>Liên hệ</b><br>Zalo: <a href="zalo/">0986 806 199</a><br>Gmail: <a href="mailto:tpquyet@gmail.com">tpquyet@gmail.com</a><br><a id="fbLink" href="#">Fanpage XR Dynamic EQ</a></div>
       <div><b>Tài liệu</b><br><a href="huong-dan.html">Hướng dẫn sử dụng</a><br><a href="huong-dan.html#vi:su-co">Xử lý sự cố</a></div>
     </div>
     <p class="legal">XR Dynamic EQ là phần mềm độc lập, không phải sản phẩm của Behringer hay Music Tribe. Behringer, X AIR, XR12 là nhãn hiệu của chủ sở hữu tương ứng, chỉ được nêu để cho biết phần mềm dùng với mixer nào.</p>
@@ -352,11 +352,11 @@ footer a{color:#eef2f2}
 
 <script>
 /* ==== ANH QUYẾT ĐIỀN 2 LINK NÀY ==== */
-const LINK_TAI = "https://drive.google.com/file/d/1T1fIoa0Jm97lGbsO7K2VtbIQQG2ong-E/view";      // link Google Drive của bộ cài bản mới nhất (để trống = dẫn về Zalo)
-const LINK_FANPAGE = "https://www.facebook.com/profile.php?id=61596993303509";  // link Fanpage XR Dynamic EQ
+const LINK_TAI = "tai/";      // đi qua trang tai/ để đếm lượt bấm; link Drive thật nằm trong tai/index.html
+const LINK_FANPAGE = "fanpage/";  // đi qua trang fanpage/ để đếm lượt bấm; link thật nằm trong fanpage/index.html
 /* ================================== */
 (function(){
-  const tai = LINK_TAI || "https://zalo.me/0986806199";
+  const tai = LINK_TAI || "zalo/";
   ["tai2"].forEach(id => { const a = document.getElementById(id); a.href = tai; if (LINK_TAI) a.setAttribute("rel", "noopener"); });
   if (!LINK_TAI) document.getElementById("verTxt").textContent = "Nhắn Zalo để nhận link tải";
   const fb = document.getElementById("fbLink");
@@ -410,5 +410,6 @@ const LINK_FANPAGE = "https://www.facebook.com/profile.php?id=61596993303509";  
   requestAnimationFrame(draw);
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "00cd8f0b59774866811e6f2ae03f906a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
