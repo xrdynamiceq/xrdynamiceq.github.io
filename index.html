@@ -131,6 +131,13 @@ details p{margin:10px 0 0;color:#3d474b}
 .gopy-list li{margin:6px 0;color:#3d474b}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #9aa6aa}
 .btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mobi{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:#28343a;color:#e7eded;box-shadow:inset 0 0 0 1.5px #d99a5c;max-width:560px}
+.mobi p{margin:0 0 12px;color:#e7eded}.mobi b{color:#ffe7c2}
+.mobi .row{display:flex;gap:10px;flex-wrap:wrap}
+.mobi .ok{font-size:14px;color:#8fd19e;margin-top:10px;min-height:1em}
+.mobi .alt{font-size:13px;margin-top:10px;color:#a9b6ba}
+.mobi .alt a{color:#a9b6ba}
+body.dt .mobi{display:block}
 .fine2{font-size:14px;color:var(--mute);margin-top:14px}
 footer{background:var(--slate);color:#b9c4c7;padding:46px 0;font-size:15px}
 footer .cols{display:flex;flex-wrap:wrap;gap:28px 60px;align-items:flex-start}
@@ -307,7 +314,16 @@ footer a{color:#eef2f2}
   <div class="wrap">
     <h2>Tải về và cài</h2>
     <ol class="steps">
-      <li><a class="btn main" id="tai2" href="#">Tải bộ cài XR Dynamic EQ</a><div class="fine" style="color:var(--mute)" id="verTxt">Bản 1.5.5 (23/12/2026), khoảng 37 MB</div></li>
+      <li><a class="btn main" id="tai2" href="#">Tải bộ cài XR Dynamic EQ</a><div class="fine" style="color:var(--mute)" id="verTxt">Bản 1.5.5 (23/12/2026), khoảng 37 MB</div>
+        <div class="mobi" id="mobi">
+          <p>📱 Bạn đang xem bằng <b>điện thoại</b>. Phần mềm chạy trên <b>máy tính Windows</b> nối cùng mạng với mixer. Gửi link này sang máy tính rồi tải ở đó:</p>
+          <div class="row">
+            <button class="btn main" id="btnGui" type="button">Gửi link qua Zalo, Messenger…</button>
+            <button class="btn ghost" id="btnChep" type="button">Sao chép link</button>
+          </div>
+          <div class="ok" id="okTxt" aria-live="polite"></div>
+          <div class="alt">Trên máy tính, mở: <b>xrdynamiceq.github.io</b> · <a id="taiDT" href="tai/">vẫn tải về điện thoại</a></div>
+        </div></li>
       <li>Chạy file vừa tải. Windows hiện "Windows đã bảo vệ PC của bạn"? Bấm <b>Thông tin thêm</b> rồi <b>Vẫn chạy</b> – phần mềm do cá nhân viết, chưa mua chứng chỉ ký số nên Windows cảnh báo vậy.</li>
       <li>Mở phần mềm, để nó tự tìm mixer, rồi làm theo <a href="huong-dan.html#vi:bat-dau">Bắt đầu nhanh – 5 bước</a>.</li>
     </ol>
@@ -359,6 +375,30 @@ const LINK_FANPAGE = "fanpage/";  // đi qua trang fanpage/ để đếm lượt
   const tai = LINK_TAI || "zalo/";
   ["tai2"].forEach(id => { const a = document.getElementById(id); a.href = tai; if (LINK_TAI) a.setAttribute("rel", "noopener"); });
   if (!LINK_TAI) document.getElementById("verTxt").textContent = "Nhắn Zalo để nhận link tải";
+  /* xem bằng điện thoại: hướng dẫn gửi link sang máy tính Windows */
+  const ua = navigator.userAgent;
+  const dt = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  if (dt) {
+    document.body.classList.add("dt");
+    const t2 = document.getElementById("tai2"); t2.style.display = "none";
+    const t1 = document.getElementById("tai1"); if (t1) t1.textContent = "Dùng thử 15 ngày trên máy tính";
+    const URL_WEB = "https://xrdynamiceq.github.io/";
+    const ok = document.getElementById("okTxt");
+    const dem = () => { const f = document.createElement("iframe"); f.src = "gui/"; f.style.display = "none"; f.setAttribute("aria-hidden", "true"); document.body.appendChild(f); };
+    const chep = async () => {
+      try { await navigator.clipboard.writeText(URL_WEB); ok.textContent = "Đã chép link. Dán vào Zalo hoặc email gửi cho chính mình, rồi mở trên máy tính."; }
+      catch (e) { ok.textContent = "Link: " + URL_WEB; }
+      dem();
+    };
+    document.getElementById("btnChep").addEventListener("click", chep);
+    const gui = document.getElementById("btnGui");
+    if (navigator.share) {
+      gui.addEventListener("click", async () => {
+        try { await navigator.share({title: "XR Dynamic EQ – mở trên máy tính để tải", text: "Phần mềm chống hú, EQ động, cân loa cho mixer XR12/MR12 (chạy trên Windows):", url: URL_WEB}); dem(); }
+        catch (e) { /* người dùng đóng bảng chia sẻ */ }
+      });
+    } else { gui.textContent = "Sao chép link để gửi"; gui.addEventListener("click", chep); document.getElementById("btnChep").remove(); }
+  }
   const fb = document.getElementById("fbLink");
   if (LINK_FANPAGE) fb.href = LINK_FANPAGE; else fb.remove();
   document.getElementById("mailGopY").href = "mailto:tpquyet@gmail.com?subject=" + encodeURIComponent("Góp ý XR Dynamic EQ")
